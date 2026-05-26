@@ -13,6 +13,9 @@ A command line task manager app built using JavaScript.
 
 ## Run
 
+npm install
+node index.js
+
 ```bash
 node index.js
 ```
