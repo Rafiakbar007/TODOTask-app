@@ -4,7 +4,8 @@ const {
     addTask,
     viewTasks,
     updateTask,
-    deleteTask
+    deleteTask,
+    updatePriority
 } = require("./tasks");
 
 const rl = readline.createInterface({
@@ -19,7 +20,8 @@ function showMenu() {
     console.log("2. Add Task");
     console.log("3. Update Task");
     console.log("4. Delete Task");
-    console.log("5. Exit");
+    console.log("5. Update Priority");
+    console.log("6. Exit");
 
     rl.question(
         "Choose option: ",
@@ -93,12 +95,36 @@ function showMenu() {
                 );
             }
 
-            else if (choice === "5") {
+           else if (choice === "5") {
 
-                console.log("Goodbye!");
+    viewTasks();
 
-                rl.close();
-            }
+    rl.question(
+        "Enter Task ID: ",
+        function(id) {
+
+            rl.question(
+                "New Priority (High/Medium/Low): ",
+                function(priority) {
+
+                    updatePriority(
+                        id,
+                        priority
+                    );
+
+                    showMenu();
+                }
+            );
+        }
+    );
+}
+
+else if (choice === "6") {
+
+    console.log("Goodbye!");
+
+    rl.close();
+}
 
             else {
 

@@ -105,9 +105,32 @@ function deleteTask(id) {
     console.log("Task Deleted.");
 }
 
+function updatePriority(id, newPriority) {
+
+    const tasks = loadTasks();
+
+    const task = tasks.find(
+        t => t.id == id
+    );
+
+    if (!task) {
+
+        console.log("Task Not Found.");
+
+        return;
+    }
+
+    task.priority = newPriority;
+
+    saveTasks(tasks);
+
+    console.log("Priority Updated.");
+}
+
 module.exports = {
     addTask,
     viewTasks,
     updateTask,
-    deleteTask
+    deleteTask,
+    updatePriority
 };
